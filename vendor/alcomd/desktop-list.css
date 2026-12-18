@@ -1,0 +1,140 @@
+.desktop-list-viewport { width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: auto; border-radius: var(--md-sys-shape-corner-large); isolation: isolate; }
+.desktop-list-viewport.alcomd-scroll-area > .os-scrollbar.os-scrollbar-vertical { top: var(--desktop-list-header-height, 0px); }
+.desktop-list-viewport[data-scroll-mode="page"] { height: auto; overflow: visible; }
+/* Clip the spaced table perimeter without introducing another scroll container. */
+.desktop-list-content { display: flow-root; min-width: fit-content; overflow: clip; }
+.desktop-list {
+    --desktop-list-header-font: var(--md-sys-typescale-label-large-font, var(--md-ref-typeface-plain));
+    --desktop-list-header-font-size: var(--md-sys-typescale-label-large-size, 0.875rem);
+    --desktop-list-header-font-weight: var(--md-sys-typescale-label-large-weight, 500);
+    --desktop-list-header-line-height: var(--md-sys-typescale-label-large-line-height, 1.25rem);
+    width: 100%;
+    min-width: var(--desktop-list-min-width, 100%);
+    border-collapse: separate;
+    border-spacing: 0 var(--alcomd-list-row-gap);
+    /* Keep border-spacing between rows, without its extra outer block gaps. */
+    margin-block: calc(-1 * var(--alcomd-list-row-gap));
+    table-layout: auto;
+}
+.desktop-list[data-sizing="fixed"] { table-layout: fixed; }
+.desktop-list thead { position: sticky; z-index: 2; top: 0; background: var(--md-sys-color-surface-container-lowest); }
+.desktop-list tr { --desktop-list-row-background: var(--md-sys-color-surface-container-low); }
+.desktop-list :is(th, td) { background: var(--desktop-list-row-background); }
+.desktop-list tr > :first-child { border-start-start-radius: var(--alcomd-shape-list-item); border-end-start-radius: var(--alcomd-shape-list-item); }
+.desktop-list tr > :last-child { border-start-end-radius: var(--alcomd-shape-list-item); border-end-end-radius: var(--alcomd-shape-list-item); }
+.desktop-list thead > tr:first-child > :first-child { border-start-start-radius: var(--md-sys-shape-corner-large); }
+.desktop-list thead > tr:first-child > :last-child { border-start-end-radius: var(--md-sys-shape-corner-large); }
+.desktop-list tbody > tr:last-child > :first-child { border-end-start-radius: var(--md-sys-shape-corner-large); }
+.desktop-list tbody > tr:last-child > :last-child { border-end-end-radius: var(--md-sys-shape-corner-large); }
+.desktop-list th {
+    height: 40px;
+    padding: 0 12px;
+    overflow: hidden;
+    border: 0;
+    color: var(--on-surface-variant);
+    font-family: var(--desktop-list-header-font);
+    font-size: var(--desktop-list-header-font-size);
+    font-weight: var(--desktop-list-header-font-weight);
+    line-height: var(--desktop-list-header-line-height);
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: normal;
+    white-space: nowrap;
+}
+.desktop-list th[data-sortable="true"] { padding: 0; }
+.desktop-list td {
+    padding: 10px 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* A unitless default also gives stacked secondary text a stable CJK line box. */
+    line-height: var(--md-sys-typescale-body-large-line-height, 1.5);
+    vertical-align: middle;
+    overflow-wrap: normal;
+    white-space: nowrap;
+}
+.desktop-list th :where(*),
+.desktop-list td[data-cell-flow="truncate"] :where(*) {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+}
+.desktop-list td[data-cell-flow="truncate"] :where(p, small) { overflow: hidden; text-overflow: ellipsis; }
+.desktop-list td[data-cell-flow="truncate"] .alcomd-button--standard { max-width: 100%; min-width: 0; }
+.desktop-list td[data-cell-flow="wrap"] { overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+.desktop-list-empty { height: 96px; color: var(--on-surface-variant); text-align: center; }
+.desktop-list-sort {
+    display: flex;
+    width: 100%;
+    min-width: max-content;
+    max-width: 100%;
+    height: 40px;
+    margin: 0;
+    border-radius: 0;
+    color: inherit;
+    --md-text-button-container-height: 40px;
+    --md-text-button-container-shape: 0px;
+    --md-text-button-label-text-font: var(--desktop-list-header-font);
+    --md-text-button-label-text-size: var(--desktop-list-header-font-size);
+    --md-text-button-label-text-weight: var(--desktop-list-header-font-weight);
+    --md-text-button-label-text-line-height: var(--desktop-list-header-line-height);
+    --md-text-button-focus-label-text-color: currentColor;
+    --md-text-button-hover-label-text-color: currentColor;
+    --md-text-button-label-text-color: currentColor;
+    --md-text-button-pressed-label-text-color: currentColor;
+}
+.desktop-list-sort--active {
+    color: var(--md-sys-color-on-primary-container);
+    background: var(--md-sys-color-primary-container);
+}
+.desktop-list-sort-layout {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-width: 0;
+    line-height: 20px;
+}
+.desktop-list-sort-measure {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 20px;
+    visibility: hidden;
+    white-space: nowrap;
+}
+.desktop-list-sort-content {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: calc(100% - 24px);
+    height: 20px;
+    min-width: 0;
+    gap: 4px;
+    line-height: 20px;
+    transform: translateY(-50%);
+}
+.desktop-list-sort-measure-icon {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+}
+.desktop-list-sort-label {
+    overflow: hidden;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.desktop-list-sort-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 0;
+    visibility: hidden;
+}
+.desktop-list-sort-icon[data-active="true"] { visibility: visible; }
+.desktop-list tbody tr:hover { --desktop-list-row-background: var(--md-sys-color-surface-container); }

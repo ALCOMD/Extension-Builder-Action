@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="light dark">
+    $asset_favicon
+    <script src="preferences.js"></script>
+    <title lang="">$listing_name</title>
+    <link rel="stylesheet" href="material-theme.css">
+    <link rel="stylesheet" href="desktop-list.css">
+    <link rel="stylesheet" href="listing.css">
+    <script type="module" src="app.js" blocking="render"></script>
+</head>
+<body>
+    <main class="listing">
+        <header class="listing-header">
+            $asset_banner
+            <h1 id="listing-title" class="md-typescale-headline-large" lang="">$listing_name</h1>
+            <p id="listing-description" class="listing-description" lang="">$listing_description</p>
+            <p class="listing-publisher">Published by <span id="publisher-name">$publisher</span></p>
+        </header>
+
+        <section class="catalog" aria-label="Extension listing" data-i18n-label="Extension listing">
+            <div class="listing-controls">
+                <search>
+                    <md-outlined-text-field id="extension-search" type="search" label="Search extensions" data-i18n-label="Search extensions">
+                        <md-icon slot="leading-icon"><svg aria-hidden="true"><use href="#icon-search"></use></svg></md-icon>
+                    </md-outlined-text-field>
+                </search>
+                <div class="listing-actions">
+                    <div id="listing-toolbar" class="listing-toolbar" hidden>
+                        <md-icon-button id="language-button" aria-haspopup="listbox" aria-controls="language-menu"
+                            aria-expanded="false" aria-label="Language" title="Language" data-i18n-label="Language">
+                            <md-icon aria-hidden="true"><svg class="toolbar-symbol"><use href="#icon-translate"></use></svg></md-icon>
+                        </md-icon-button>
+                        <md-menu id="language-menu" anchor="language-button" data-preference="language" role="listbox"
+                            aria-label="Language" data-i18n-label="Language" positioning="popover"
+                            menu-corner="start-end" anchor-corner="end-end">
+                            <md-menu-item type="option" data-value="system"><div slot="headline" data-i18n="System">System</div></md-menu-item>
+                            <md-menu-item type="option" data-value="en-US"><div slot="headline" lang="en-US">English</div></md-menu-item>
+                            <md-menu-item type="option" data-value="zh-CN"><div slot="headline" lang="zh-CN">简体中文</div></md-menu-item>
+                            <md-menu-item type="option" data-value="ja-JP"><div slot="headline" lang="ja-JP">日本語</div></md-menu-item>
+                            <md-menu-item type="option" data-value="ko-KR"><div slot="headline" lang="ko-KR">한국어</div></md-menu-item>
+                            <md-menu-item type="option" data-value="zh-TW"><div slot="headline" lang="zh-TW">繁體中文</div></md-menu-item>
+                        </md-menu>
+                        <md-icon-button id="color-mode-button" aria-haspopup="listbox" aria-controls="color-mode-menu"
+                            aria-expanded="false" aria-label="Color mode" title="Color mode" data-i18n-label="Color mode">
+                            <md-icon aria-hidden="true"><svg class="toolbar-symbol"><use href="#icon-contrast"></use></svg></md-icon>
+                        </md-icon-button>
+                        <md-menu id="color-mode-menu" anchor="color-mode-button" data-preference="appearance" role="listbox"
+                            aria-label="Color mode" data-i18n-label="Color mode" positioning="popover"
+                            menu-corner="start-end" anchor-corner="end-end">
+                            <md-menu-item type="option" data-value="system">
+                                <md-icon slot="start" aria-hidden="true"><svg class="toolbar-symbol"><use href="#icon-contrast"></use></svg></md-icon>
+                                <div slot="headline" data-i18n="System">System</div>
+                            </md-menu-item>
+                            <md-menu-item type="option" data-value="light">
+                                <md-icon slot="start" aria-hidden="true"><svg class="toolbar-symbol"><use href="#icon-light-mode"></use></svg></md-icon>
+                                <div slot="headline" data-i18n="Light">Light</div>
+                            </md-menu-item>
+                            <md-menu-item type="option" data-value="dark">
+                                <md-icon slot="start" aria-hidden="true"><svg class="toolbar-symbol"><use href="#icon-dark-mode"></use></svg></md-icon>
+                                <div slot="headline" data-i18n="Dark">Dark</div>
+                            </md-menu-item>
+                        </md-menu>
+                        <md-icon-button id="listing-info-button" class="listing-info-link" href="$information_url"
+                            target="_blank" aria-label="$information_text" title="$information_text">
+                            <svg class="listing-info-symbol" aria-hidden="true" focusable="false"><use href="#icon-$information_icon"></use></svg>
+                        </md-icon-button>
+                    </div>
+                    <noscript>
+                        <a class="listing-info-link listing-info-fallback" href="$information_url" target="_blank"
+                            rel="noopener noreferrer" aria-label="$information_text" title="$information_text">
+                            <svg class="listing-info-symbol" aria-hidden="true" focusable="false"><use href="#icon-$information_icon"></use></svg>
+                        </a>
+                    </noscript>
+                </div>
+            </div>
+            <div id="extension-directory"></div>
+            <noscript>
+                <ul lang="">$noscript_install_links</ul>
+            </noscript>
+            <md-menu id="extension-menu" positioning="fixed" anchor-corner="end-end" menu-corner="start-end">
+                <md-menu-item id="download-extension" type="link" target="_blank">
+                    <md-icon slot="start"><svg aria-hidden="true"><use href="#icon-download"></use></svg></md-icon>
+                    <div slot="headline" data-i18n="Download extension">Download extension</div>
+                </md-menu-item>
+            </md-menu>
+        </section>
+    </main>
+
+    <md-dialog id="extension-details" class="listing-dialog">
+        <div slot="content" class="details-content">
+            <header class="details-header">
+                <div>
+                    <h2 id="details-title" class="md-typescale-headline-small" lang=""></h2>
+                    <div class="details-identity"><code id="details-id"></code><span id="details-version"></span></div>
+                </div>
+                <md-icon-button data-close aria-label="Close" title="Close" data-i18n-label="Close" autofocus>
+                    <md-icon aria-hidden="true"><svg><use href="#icon-close"></use></svg></md-icon>
+                </md-icon-button>
+            </header>
+            <section id="details-information" class="details-information">
+                <h3 data-i18n="Extension information">Extension information</h3>
+                <p id="details-description" lang=""></p>
+            </section>
+            <section id="details-author" class="details-information">
+                <h3 data-i18n="Author">Author</h3>
+                <p><span></span><a target="_blank" rel="noopener noreferrer"></a></p>
+            </section>
+            <section id="details-keywords" class="details-information">
+                <h3 data-i18n="Keywords">Keywords</h3>
+                <ul class="package-keywords" role="list"></ul>
+            </section>
+            <section id="details-license" class="details-information">
+                <h3 data-i18n="License">License</h3>
+                <p><span></span><a target="_blank" rel="noopener noreferrer"></a></p>
+            </section>
+            <section class="details-source">
+                <h3 data-i18n="Extension source URL">Extension source URL</h3>
+                <div class="details-source-controls">
+                    <md-outlined-text-field id="details-source" aria-label="Extension source URL" data-i18n-label="Extension source URL" readonly></md-outlined-text-field>
+                    <md-filled-tonal-button id="copy-details-source" aria-label="Copy URL" data-i18n-label="Copy URL" has-icon>
+                        <md-icon slot="icon" aria-hidden="true"><svg><use href="#icon-copy"></use></svg></md-icon>
+                        <span data-i18n="Copy">Copy</span>
+                    </md-filled-tonal-button>
+                </div>
+                <span id="details-status" class="copy-status" role="status"></span>
+            </section>
+        </div>
+    </md-dialog>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon-definitions" aria-hidden="true">
+        <symbol id="icon-translate" viewBox="0 -960 960 960"><path d="m583.28-183.37-34.17 87.48q-3.48 9.43-12.06 15.65-8.57 6.22-19.01 6.22-18.15 0-28.34-14.56-10.2-14.55-3.72-31.7l157.61-413.81q4.48-12.67 15.41-20.37 10.93-7.69 24.09-7.69h32.82q12.92 0 23.97 7.69 11.05 7.7 15.53 20.37l157.37 413.33q6.72 17.39-3.6 32.06-10.31 14.68-28.7 14.68-11.2 0-20.01-6.34-8.82-6.34-12.3-16.53l-33.93-86.48H583.28ZM358.7-392.15 183-217.22q-10.43 9.44-23.99 9.82-13.55.38-23.75-10.06-10.43-10.19-10.43-23.87 0-13.67 10.43-23.87L311.2-441.13q-52.68-54.91-87.66-109.65-34.98-54.74-52.26-107.07h75.29q14.56 40.13 41.94 81.18 27.38 41.04 71.66 86.56 45.53-48 83.81-116.18 38.28-68.19 54.56-131.56H66.89q-14.67 0-24.37-9.69-9.69-9.7-9.69-24.37 0-14.68 9.69-24.49 9.7-9.82 24.37-9.82h255.94v-45.69q0-14.68 9.69-24.49 9.7-9.82 24.37-9.82 14.68 0 24.49 9.82 9.82 9.81 9.82 24.49v45.69h255.69q14.68 0 24.49 9.82 9.82 9.81 9.82 24.49 0 14.67-9.82 24.37-9.81 9.69-24.49 9.69h-76.3q-17.24 77.05-62.1 158.43-44.86 81.38-100.82 139.05l93.4 95.15-27.11 72.33L358.7-392.15Zm248.21 145.41h183.7l-91.85-243.22-91.85 243.22Z"/></symbol>
+        <symbol id="icon-contrast" viewBox="0 -960 960 960"><path d="M321.76-105.95q-74.05-31.92-128.96-86.83-54.92-54.9-86.85-128.93-31.93-74.04-31.93-158.26 0-84.23 31.98-158.3 31.98-74.08 86.82-128.91 54.83-54.84 128.89-86.94 74.05-32.1 158.29-32.1t158.29 32.1q74.06 32.1 128.89 86.94 54.84 54.83 86.94 128.89 32.1 74.05 32.1 158.29t-32.1 158.29q-32.1 74.06-86.94 128.89Q712.35-137.98 638.3-106q-74.04 31.98-158.27 31.98t-158.27-31.93Zm180.39-36.68q135.33-10.48 225.51-105.28 90.19-94.8 90.19-232.08 0-136.58-90.19-231.62-90.18-95.04-225.51-105.76v674.74Z"/></symbol>
+        <symbol id="icon-light-mode" viewBox="0 -960 960 960"><path d="M573.26-386.62q38.61-38.26 38.61-93.14 0-54.89-38.37-93.5-38.38-38.61-93.26-38.61-54.89 0-93.38 38.37-38.49 38.38-38.49 93.26 0 54.89 38.25 93.38 38.26 38.49 93.14 38.49 54.89 0 93.5-38.25ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-445.93q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H70Zm720 0q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H790ZM455.63-765.76q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm0 720q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm-218.5-629.13-57-56q-10.2-10.2-9.82-24.47.37-14.28 9.72-24.61 10.09-10.1 24.25-10.1 14.15 0 24.59 10.2l56.24 57q9.19 10.2 9.19 23.87 0 13.67-9.19 23.37-9.44 9.7-23.61 9.93-14.17.24-24.37-9.19Zm494 494.76-56.24-57q-9.19-10.2-9.19-24.13 0-13.92 9.69-23.61 9.7-10.2 23.49-10.2t23.99 10.2l57 55.76q10.2 10.2 9.82 24.47-.37 14.28-9.72 24.61-10.09 10.1-24.25 10.1-14.15 0-24.59-10.2Zm-56-494.76q-10.2-10.2-10.2-23.99t10.2-23.99l55.76-57q10.2-10.2 24.47-9.82 14.28.37 24.61 9.72 10.1 10.09 10.1 24.25 0 14.15-10.2 24.59l-57 56.24q-9.2 9.19-23.23 9.19-14.04 0-24.51-9.19Zm-495.1 494.86q-10.1-10.09-10.1-24.25 0-14.15 10.2-24.59l57-56.24q10-10.19 23.65-10.19 13.65 0 23.7 10.19 10.59 10.2 10.59 23.99t-10.2 23.99l-55.76 57q-10.2 10.2-24.47 9.82-14.28-.37-24.61-9.72ZM480-480Z"/></symbol>
+        <symbol id="icon-dark-mode" viewBox="0 -960 960 960"><path d="M480.24-117.37q-152.23 0-257.55-105.2Q117.37-327.77 117.37-480q0-132.13 75.55-226.01 75.56-93.88 203.36-124.47 22.15-5.95 37.71-2.43 15.55 3.52 24.87 14.52 9.07 10.24 9.77 25.96.7 15.71-6.59 37.39-6.61 22.28-10.77 44.5-4.16 22.23-4.16 44.8 0 91.3 63.98 155.2 63.97 63.91 155.37 63.91 22.84 0 44.67-3.3 21.83-3.31 42.87-9.4 23.43-7.04 40.03-5.2 16.6 1.83 26.49 11.03 9.87 9.2 12.39 25.39 2.52 16.2-3.43 39.11-30.59 118.13-123.63 194.88-93.05 76.75-225.61 76.75Zm0-68.13q104.22 0 182.23-63.91 78.01-63.92 98.25-149.89-23.09 10.28-49.8 15.3-26.7 5.02-53.55 4.54-114.28-3.11-194.42-82.65-80.15-79.54-83.49-195.26 0-21.85 4.4-47.55 4.4-25.71 16.68-58.8-92.74 27.48-153.77 107.11-61.03 79.63-61.03 176.61 0 122.89 85.81 208.69 85.8 85.81 208.69 85.81Zm-6.39-289.11Z"/></symbol>
+        <symbol id="icon-github" viewBox="0 0 512 512"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol>
+        <symbol id="icon-website" viewBox="0 -960 960 960"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+        <symbol id="icon-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4m-11 8h14"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></symbol>
+    </svg>
+</body>
+</html>

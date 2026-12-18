@@ -1,0 +1,19 @@
+{
+    "name": "alcomd-extension-builder",
+    "private": true,
+    "license": "AGPL-3.0-only",
+    "type": "module",
+    "scripts": {
+        "build:material": "node tools/build-material.mjs"
+    },
+    "dependencies": {
+        "@material/web": "2.5.0",
+        "overlayscrollbars": "2.17.0",
+        "react": "19.2.8",
+        "react-dom": "19.2.8"
+    },
+    "devDependencies": {
+        "@material/material-color-utilities": "0.4.0",
+        "esbuild": "0.28.2"
+    }
+}

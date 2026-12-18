@@ -1,0 +1,30 @@
+{
+    "name": "Example Extension Listing",
+    "description": "Extensions published by Example Studio.",
+    "localizations": {
+        "zh-CN": {
+            "name": "示例扩展目录",
+            "description": "查看 Example Studio 发布的扩展。"
+        },
+        "ja-JP": {
+            "name": "拡張機能カタログのサンプル",
+            "description": "Example Studio が公開している拡張機能を確認できます。"
+        }
+    },
+    "author": {
+        "name": "Example Studio"
+    },
+    "siteUrl": "https://example.invalid/extensions/",
+    "bannerUrl": "assets/alcomd-banner.png",
+    "bannerDarkUrl": "assets/alcomd-banner-dark.png",
+    "faviconUrl": "assets/alcomd-icon.ico",
+    "theme": {
+        "color": "#6CB6FF",
+        "variant": "vibrant"
+    },
+    "githubRepos": [
+        {
+            "id": "dev.example.extension"
+        }
+    ]
+}

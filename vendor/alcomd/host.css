@@ -1,0 +1,16 @@
+.desktop-list-viewport {
+    --alcomd-shape-list-item: var(--md-sys-shape-corner-small);
+    --alcomd-list-row-gap: 2px;
+    --on-surface-variant: var(--md-sys-color-on-surface-variant);
+}
+
+.desktop-list .alcomd-icon {
+    --md-icon-size: 20px;
+}
+
+.desktop-list .alcomd-icon > svg {
+    inline-size: 20px;
+    block-size: 20px;
+    fill: currentColor;
+    stroke: none;
+}
