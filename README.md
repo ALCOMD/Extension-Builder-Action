@@ -24,4 +24,4 @@ The fixtures exercise multiple independent sources without contacting a release 
 
 ## License
 
-[AGPL-3.0-only](LICENSE). The generated site includes distribution notices for bundled dependencies.
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. The generated site includes distribution notices for bundled dependencies.

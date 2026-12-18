@@ -78,6 +78,10 @@ def write_fixture(output):
     release.mkdir(parents=True)
     tag = f'v{DEMO_VERSION}'
     catalog = []
+    license_text = 'SPDX-License-Identifier: MIT OR Apache-2.0\n\n' + '\n\n'.join(
+        (TEMPLATE / name).read_text(encoding='utf-8').strip()
+        for name in ('LICENSE-MIT', 'LICENSE-APACHE')
+    )
     for example in EXAMPLES:
         asset_stem = f'{example["id"]}-{DEMO_VERSION}'
         manifest = (json.dumps({
@@ -96,15 +100,16 @@ def write_fixture(output):
                 'email': 'noreply@vrclearn.com',
                 'url': 'https://github.com/VRCLearn',
             },
-            'licensesUrl': 'https://github.com/ALCOMD/Template-Extension-Listing/blob/main/LICENSE',
+            'licensesUrl': 'https://github.com/ALCOMD/Extension-Builder-Action/blob/main/LICENSE',
             'keywords': ['example'],
-            'license': 'AGPL-3.0-only',
+            'license': 'MIT OR Apache-2.0',
             'resources': {'catalog': 'resources/catalog.json'},
         }, indent=4, ensure_ascii=False) + '\n').encode('utf-8')
         archive = release / f'{asset_stem}.alcomdextension'
         resources = {'repositories': [example['repository']], 'templates': []}
         write_archive(archive, {
             'package.json': manifest,
+            'LICENSE.md': (license_text + '\n').encode('utf-8'),
             'resources/catalog.json': json.dumps(resources, indent=4).encode('utf-8'),
         })
         (release / f'{asset_stem}.package.json').write_bytes(manifest)

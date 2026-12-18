@@ -43,7 +43,7 @@ def archive(extension_id, version, api=1, publisher='Example', extra_path=None,
         'version': version,
         'api': api,
         'author': {'name': publisher, 'email': 'author@example.test'},
-        'license': 'AGPL-3.0-only',
+        'license': 'MIT OR Apache-2.0',
         'backend': {'mode': 'on_demand', 'targets': {'linux-x86_64': 'bin/linux-x86_64/entry'}},
         **(display or {}),
     }
@@ -363,6 +363,10 @@ class DirectoryTests(unittest.TestCase):
             self.assertEqual(versions['1.0.0']['zipSHA256'], checksums[filename])
             with zipfile.ZipFile(release / filename) as demo_archive:
                 manifest = demo_archive.read('package.json')
+                self.assertEqual(json.loads(manifest)['license'], 'MIT OR Apache-2.0')
+                notice = demo_archive.read('LICENSE.md').decode()
+                for license_file in ('LICENSE-MIT', 'LICENSE-APACHE'):
+                    self.assertIn((ROOT / license_file).read_text(encoding='utf-8').strip(), notice)
             self.assertEqual(manifest, (release / f'{entry.id}-1.0.0.package.json').read_bytes())
             original = json.loads(manifest)
             self.assertTrue(all(display['displayName'] == original['displayName']

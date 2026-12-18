@@ -1,7 +1,7 @@
 {
     "name": "alcomd-extension-builder",
     "private": true,
-    "license": "AGPL-3.0-only",
+    "license": "MIT OR Apache-2.0",
     "type": "module",
     "scripts": {
         "build:material": "node tools/build-material.mjs"

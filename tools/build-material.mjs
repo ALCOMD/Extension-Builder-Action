@@ -22,7 +22,7 @@ const result = await build({
     minify: true,
     write: false,
     metafile: true,
-    banner: { js: '/*! Third-party licenses: material-licenses.txt */' },
+    banner: { js: '/*! Licenses: material-licenses.txt */' },
     alias: {
         '@alcomd/ui': './vendor/alcomd/scrollbars.ts',
         '@alcomd/ui/icons': './vendor/alcomd/icons.ts',
@@ -50,7 +50,11 @@ for (const input of Object.keys(result.metafile.inputs)) {
     if (directory) packageDirectories.add(resolve(root, directory));
 }
 
-const notices = [await readFile(join(root, 'vendor/alcomd/SOURCE.md'), 'utf8')];
+const notices = [];
+for (const file of ['LICENSE', 'LICENSE-MIT', 'LICENSE-APACHE', 'vendor/alcomd/SOURCE.md']) {
+    notices.push(await readFile(join(root, file), 'utf8'));
+}
+notices.push('Third-party notices');
 for (const path of [...packageDirectories].sort()) {
     const { name, version } = JSON.parse(await readFile(join(path, 'package.json'), 'utf8'));
     const files = (await readdir(path)).filter(file => /^(?:licen[sc]e|notice|copyrightnotice)(?:\.(?:md|txt))?$/i.test(file));
