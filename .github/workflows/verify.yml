@@ -1,0 +1,32 @@
+name: Verify Builder
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - run: python -B -m unittest discover -s tests -v
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate an offline catalog
+        run: |
+          python -B demos/build.py dist/demo
+          python -B tools/build_listing.py --config dist/demo/source.json --catalog dist/demo/assets.json --output dist/site
+          node tools/build-material.mjs dist/site
+      - name: Exercise the rendered listing
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          npx --no-install playwright install --with-deps chromium
+          node tests/check-layout.mjs dist/site

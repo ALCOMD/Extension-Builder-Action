@@ -1,0 +1,92 @@
+name: Build an extension site artifact
+
+on:
+    workflow_call:
+        outputs:
+            ready:
+                description: A site artifact is available for deployment
+                value: ${{ jobs.build.outputs.ready }}
+            artifact_name:
+                description: Name of the uploaded Pages artifact
+                value: ${{ jobs.build.outputs.artifact_name }}
+            artifact_id:
+                description: ID of the uploaded Pages artifact
+                value: ${{ jobs.build.outputs.artifact_id }}
+permissions: {}
+
+jobs:
+    build:
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        permissions:
+            contents: read
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        outputs:
+            ready: ${{ steps.site.outputs.ready }}
+            artifact_name: ${{ steps.pages.outputs.name }}
+            artifact_id: ${{ steps.upload.outputs.artifact_id }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with:
+                  path: project
+                  persist-credentials: false
+            - name: Check for the catalog configuration
+              id: catalog
+              working-directory: project
+              run: |
+                  set -euo pipefail
+                  if [[ ! -e source.json && ! -L source.json ]]; then
+                      echo "::notice::Skipping website build because the repository root has no source.json."
+                      echo "enabled=false" >> "$GITHUB_OUTPUT"
+                  elif [[ -L source.json || ! -f source.json ]]; then
+                      echo "::error::Expected source.json to be a regular file."
+                      exit 1
+                  else
+                      echo "enabled=true" >> "$GITHUB_OUTPUT"
+                  fi
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              if: steps.catalog.outputs.enabled == 'true'
+              with:
+                  repository: ${{ job.workflow_repository }}
+                  ref: ${{ job.workflow_sha }}
+                  path: builder
+                  persist-credentials: false
+            - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+              if: steps.catalog.outputs.enabled == 'true'
+              with:
+                  python-version: '3.11'
+            - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+              if: steps.catalog.outputs.enabled == 'true'
+              with:
+                  node-version: '24'
+            - run: npm ci --prefix builder --ignore-scripts --no-audit --no-fund
+              if: steps.catalog.outputs.enabled == 'true'
+            - name: Build the repository index and website
+              id: site
+              if: steps.catalog.outputs.enabled == 'true'
+              working-directory: project
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+              run: |
+                  set -euo pipefail
+                  python -B ../builder/tools/build_listing.py --github-repository "$GITHUB_REPOSITORY" --output ../site
+                  if [[ ! -d ../site ]]; then
+                      echo "ready=false" >> "$GITHUB_OUTPUT"
+                      exit 0
+                  fi
+                  node ../builder/tools/build-material.mjs ../site
+                  python -B ../builder/tools/site_fingerprint.py ../site >> "$GITHUB_OUTPUT"
+            - name: Check the generated JavaScript
+              if: steps.site.outputs.ready == 'true'
+              run: node --input-type=module --check < site/app.js
+            - name: Name this build's Pages artifact
+              if: steps.site.outputs.ready == 'true'
+              id: pages
+              run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+            - name: Upload the Pages artifact
+              if: steps.site.outputs.ready == 'true'
+              id: upload
+              uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+              with:
+                  name: ${{ steps.pages.outputs.name }}
+                  path: site
