@@ -13,8 +13,8 @@ from tools.archive import write_archive
 
 DEMO = Path(__file__).resolve().parent
 TEMPLATE = DEMO.parent
-SITE_URL = 'https://alcomd.github.io/Template-Extension-Listing/'
-REPOSITORY_URL = 'https://github.com/ALCOMD/Template-Extension-Listing'
+SITE_URL = 'https://example.invalid/catalog/'
+REPOSITORY_URL = 'https://github.com/ALCOMD/Extension-Builder-Action'
 DEMO_VERSION = '1.0.0'
 LISTING_LOCALIZATIONS = {
     'zh-CN': {
@@ -117,7 +117,7 @@ def write_fixture(output):
             'extension_id': example['id'],
             'path': archive.relative_to(output).as_posix(),
             'tag': tag,
-            'url': f'{REPOSITORY_URL}/releases/download/{tag}/{archive.name}',
+            'url': f'https://example.invalid/releases/{tag}/{archive.name}',
         })
     checksums = ''.join(
         f'{hashlib.sha256(asset.read_bytes()).hexdigest()}  {asset.name}\n'

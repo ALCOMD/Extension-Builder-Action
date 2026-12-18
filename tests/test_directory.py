@@ -359,7 +359,7 @@ class DirectoryTests(unittest.TestCase):
             self.assertEqual(set(versions), {'1.0.0'})
             filename = f'{entry.id}-1.0.0.alcomdextension'
             self.assertEqual(versions['1.0.0']['url'],
-                             f'https://github.com/ALCOMD/Template-Extension-Listing/releases/download/v1.0.0/{filename}')
+                             f'https://example.invalid/releases/v1.0.0/{filename}')
             self.assertEqual(versions['1.0.0']['zipSHA256'], checksums[filename])
             with zipfile.ZipFile(release / filename) as demo_archive:
                 manifest = demo_archive.read('package.json')
