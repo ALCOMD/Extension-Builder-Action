@@ -1,0 +1,6 @@
+{
+    "repositories": [
+        { "key": "official", "url": "https://vrchat.github.io/packages/index.json" }
+    ],
+    "templates": []
+}
