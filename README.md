@@ -24,4 +24,4 @@ The fixtures exercise multiple independent sources without contacting a release 
 
 ## License
 
-[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. The generated site includes distribution notices for bundled dependencies.
+Choose either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE) (`MIT OR Apache-2.0`). The generated site includes distribution notices for bundled dependencies.

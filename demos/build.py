@@ -100,7 +100,7 @@ def write_fixture(output):
                 'email': 'noreply@vrclearn.com',
                 'url': 'https://github.com/VRCLearn',
             },
-            'licensesUrl': 'https://github.com/ALCOMD/Extension-Builder-Action/blob/main/LICENSE',
+            'licensesUrl': 'https://github.com/ALCOMD/Extension-Builder-Action/blob/main/README.md#license',
             'keywords': ['example'],
             'license': 'MIT OR Apache-2.0',
             'resources': {'catalog': 'resources/catalog.json'},

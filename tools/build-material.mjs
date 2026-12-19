@@ -51,10 +51,11 @@ for (const input of Object.keys(result.metafile.inputs)) {
 }
 
 const notices = [];
-for (const file of ['LICENSE', 'LICENSE-MIT', 'LICENSE-APACHE', 'vendor/alcomd/SOURCE.md']) {
+for (const file of ['LICENSE-MIT', 'LICENSE-APACHE', 'vendor/alcomd/SOURCE.md']) {
     notices.push(await readFile(join(root, file), 'utf8'));
 }
 notices.push('Third-party notices');
+notices.unshift('SPDX-License-Identifier: MIT OR Apache-2.0');
 for (const path of [...packageDirectories].sort()) {
     const { name, version } = JSON.parse(await readFile(join(path, 'package.json'), 'utf8'));
     const files = (await readdir(path)).filter(file => /^(?:licen[sc]e|notice|copyrightnotice)(?:\.(?:md|txt))?$/i.test(file));
