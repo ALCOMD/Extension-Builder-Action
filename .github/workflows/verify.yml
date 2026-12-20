@@ -20,6 +20,7 @@ jobs:
           node-version: '24'
       - run: python -B -m unittest discover -s tests -v
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/material-theme.test.mjs
       - name: Generate an offline catalog
         run: |
           python -B demos/build.py dist/demo

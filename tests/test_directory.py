@@ -580,6 +580,19 @@ class DirectoryTests(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 verify(archive('test.example.one', '1.0.0', display={field: value}))
 
+    def test_custom_theme_requires_color(self):
+        for theme in ({}, {'color': '#5F8A62'}):
+            with self.subTest(theme=theme):
+                self.settings['theme'] = theme
+                self.write_config()
+                listing, _ = load_config(self.config)
+                self.assertEqual(listing.theme, theme)
+
+        self.settings['theme'] = {'variant': 'neutral'}
+        self.write_config()
+        with self.assertRaisesRegex(ValueError, r'theme\.color is required'):
+            load_config(self.config)
+
     def test_theme_is_carried_to_the_web_build_only(self):
         def package(entry):
             return [('v1.0.0', f'https://example.invalid/{entry.id}.alcomdextension', archive(entry.id, '1.0.0'))]

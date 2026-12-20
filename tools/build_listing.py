@@ -118,6 +118,8 @@ def load_config(path):
     theme = data.get('theme')
     if 'theme' in data:
         fields(theme, 'theme', set(), {'color', 'variant'})
+        if 'variant' in theme and 'color' not in theme:
+            raise ValueError('theme.color is required when theme.variant is set')
     images = read_site_images(data, path.parent)
     settings = Listing(
         text(data['name'], 'name', 120),

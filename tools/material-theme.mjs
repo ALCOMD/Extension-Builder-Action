@@ -36,6 +36,10 @@ export async function materialThemeStyles(root, output) {
         || Object.keys(theme).some(key => key !== 'color' && key !== 'variant')) {
         throw new Error('theme must be an object containing only color and variant');
     }
+    if (Object.keys(theme).length === 0) return baseline;
+    if (!Object.hasOwn(theme, 'color')) {
+        throw new Error('theme.color is required when theme.variant is set');
+    }
     // The color utility package uses extensionless ESM imports.
     const { outputFiles: [bundle] } = await build({
         absWorkingDir: root,
@@ -48,8 +52,8 @@ export async function materialThemeStyles(root, output) {
     const { defaultAppearance, themeColorRoles } = await import(
         `data:text/javascript;base64,${Buffer.from(bundle.contents).toString('base64')}`
     );
-    const color = Object.hasOwn(theme, 'color') ? theme.color : defaultAppearance.sourceColor;
-    const variant = Object.hasOwn(theme, 'variant') ? theme.variant : defaultAppearance.scheme;
+    const color = theme.color;
+    const variant = Object.hasOwn(theme, 'variant') ? theme.variant : 'tonal-spot';
     if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/iu.test(color)) {
         throw new Error('theme.color must be a #RRGGBB color');
     }

@@ -15,6 +15,7 @@ Use Python 3.11 or later and Node.js 24. Run from this repository.
 ```sh
 python -B -m unittest discover -s tests
 npm ci --ignore-scripts --no-fund --no-audit
+node --test tests/material-theme.test.mjs
 python -B demos/build.py dist/demo
 python -B tools/build_listing.py --config dist/demo/source.json --catalog dist/demo/assets.json --output dist/site
 node tools/build-material.mjs dist/site
